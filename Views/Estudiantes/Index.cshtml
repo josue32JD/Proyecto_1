@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Proyecto_1.Models.clsEstudientes>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h4>Listado de estudiantes</h4>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Identificacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Apellidos)
+        </th>
+     
+        <th>
+            @Html.DisplayNameFor(model => model.Email)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Identificacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Nombre)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Apellidos)
+        </td>
+     
+        <td>
+            @Html.DisplayFor(modelItem => item.Email)
+        </td>
+   
+        <td>
+          
+            @Html.ActionLink("Datos del estudiante", "Details", new { id=item.IdEstudiante }) 
+           
+        </td>
+    </tr>
+}
+
+</table>

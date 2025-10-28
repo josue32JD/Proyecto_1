@@ -1,0 +1,150 @@
+﻿@model Proyecto_1.Models.clsEstudientes
+
+@{
+    ViewBag.Title = "Registrar Estudiante";
+    var usuarioLogueado = Session["DocenteUsuario"]?.ToString();
+
+    List<SelectListItem> comboCursos = (List<SelectListItem>)ViewBag.ComboCursos;
+    List<SelectListItem> comboCuatris = (List<SelectListItem>)ViewBag.ComboCuatris;
+}
+
+<div class="card p-4 shadow-sm">
+    @using (Html.BeginForm("Create", "Estudiantes", FormMethod.Post, new { id = "FormularioEstudiante", @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <br />
+
+        <!-- Identificación -->
+        <div class="form-group">
+            <label for="Identificacion" class="control-label col-md-2">Identificación</label>
+            <div class="col-md-10">
+                <input type="text" id="Identificacion" name="Identificacion" class="form-control" maxlength="9" pattern="\d{9}" title="Debe contener 9 dígitos numéricos" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Identificacion)</span>
+            </div>
+        </div>
+
+        <!-- Nombre -->
+        <div class="form-group">
+            <label for="Nombre" class="control-label col-md-2">Nombre</label>
+            <div class="col-md-10">
+                <input type="text" id="Nombre" name="Nombre" class="form-control" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Nombre)</span>
+            </div>
+        </div>
+
+        <!-- Apellidos -->
+        <div class="form-group">
+            <label for="Apellidos" class="control-label col-md-2">Apellidos</label>
+            <div class="col-md-10">
+                <input type="text" id="Apellidos" name="Apellidos" class="form-control" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Apellidos)</span>
+            </div>
+        </div>
+
+        <!-- Fecha de Nacimiento -->
+        <div class="form-group">
+            <label for="FechaNacimiento" class="control-label col-md-2">Fecha de Nacimiento</label>
+            <div class="col-md-10">
+                <input type="date" id="FechaNacimiento" name="FechaNacimiento" class="form-control" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.FechaNacimiento)</span>
+            </div>
+        </div>
+
+        <!-- Provincia -->
+        <div class="form-group">
+            <label for="Provincia" class="control-label col-md-2">Provincia</label>
+            <div class="col-md-10">
+                <input type="text" id="Provincia" name="Provincia" class="form-control" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Provincia)</span>
+            </div>
+        </div>
+
+        <!-- Cantón -->
+        <div class="form-group">
+            <label for="Canton" class="control-label col-md-2">Cantón</label>
+            <div class="col-md-10">
+                <input type="text" id="Canton" name="Canton" class="form-control" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Canton)</span>
+            </div>
+        </div>
+
+        <!-- Distrito -->
+        <div class="form-group">
+            <label for="Distrito" class="control-label col-md-2">Distrito</label>
+            <div class="col-md-10">
+                <input type="text" id="Distrito" name="Distrito" class="form-control" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Distrito)</span>
+            </div>
+        </div>
+
+        <!-- Correo Electrónico -->
+        <div class="form-group">
+            <label for="Email" class="control-label col-md-2">Correo Electrónico</label>
+            <div class="col-md-10">
+                <input type="email" id="Email" name="Email" class="form-control" required />
+                <span class="text-danger">@Html.ValidationMessageFor(m => m.Email)</span>
+            </div>
+        </div>
+
+        <!-- Cuatrimestre -->
+        <div class="form-group">
+            <label for="ddlCuatrimestre" class="control-label col-md-2">Cuatrimestre</label>
+            <div class="col-md-10">
+                @if (comboCuatris != null && comboCuatris.Count > 0)
+                {
+                    @Html.DropDownList("IdCuatrimestre", comboCuatris, "Seleccione un cuatrimestre", new { @class = "form-control", id = "ddlCuatrimestre", required = "required" })
+                }
+                else
+                {
+                    <select class="form-control" disabled>
+                        <option>No hay cuatrimestres disponibles</option>
+                    </select>
+                }
+            </div>
+        </div>
+
+        <!-- Cursos a Matricular -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Cursos a Matricular</label>
+            <div class="col-md-10">
+                <div class="mb-2">
+                    <button type="button" id="btnSeleccionarTodos" class="btn btn-sm btn-secondary">Seleccionar Todos</button>
+                    <button type="button" id="btnDeseleccionarTodos" class="btn btn-sm btn-secondary">Deseleccionar Todos</button>
+                </div>
+
+                <div style="border: 1px solid #ddd; padding: 10px; border-radius: 4px; max-height: 200px; overflow-y: auto;">
+                    @foreach (var curso in comboCursos)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="IdCursos" value="@curso.Value" id="curso_@curso.Value" />
+                            <label class="form-check-label" for="curso_@curso.Value">@curso.Text</label>
+                        </div>
+                    }
+                </div>
+                <small class="form-text text-muted">Seleccione al menos un curso</small>
+            </div>
+        </div>
+
+        <!-- Campo oculto Activo -->
+        <input type="hidden" name="Activo" id="Activo" value="true" />
+
+        <!-- Botón Registrar -->
+        <div class="form-group mt-3">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Registrar" class="btn btn-primary" />
+            </div>
+        </div>
+
+        <!-- Volver al listado -->
+        <div class="mt-3">
+            @Html.ActionLink("Volver al listado", "Index", "Estudiantes", null, new { @class = "btn btn-secondary" })
+        </div>
+
+        @section Scripts {
+            @Scripts.Render("~/bundles/jqueryval")
+            <script src="~/Scripts/ValidarEstudianteAjax.js?v=@DateTime.Now.Ticks"></script>
+        }
+    }
+</div>

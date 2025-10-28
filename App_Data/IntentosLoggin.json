@@ -1,0 +1,14 @@
+[
+  {
+    "Usuario": "josue32",
+    "IntentosFallidos": 0,
+    "Bloqueado": false,
+    "FechaDesbloqueo": null
+  },
+  {
+    "Usuario": "Oscar32",
+    "IntentosFallidos": 5,
+    "Bloqueado": true,
+    "FechaDesbloqueo": "2025-10-27T20:46:12.4309717-06:00"
+  }
+]

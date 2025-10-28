@@ -1,0 +1,115 @@
+﻿@model Proyecto_1.Models.clsEvaluaciones
+
+@{
+    ViewBag.Title = "Editar Evaluación";
+    int idEstudiante = ViewBag.IdEstudiante != null ? (int)ViewBag.IdEstudiante : 0;
+    var estudiante = ViewBag.Estudiante as Proyecto_1.Models.clsEstudientes;
+    var cursos = ViewBag.ComboCursos as List<Proyecto_1.Models.clsCursoMatriculadoV> ?? new List<Proyecto_1.Models.clsCursoMatriculadoV>();
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-white">
+            <h4 class="mb-0">
+                <i class="fa fa-edit"></i> Editar Evaluación Académica
+            </h4>
+        </div>
+        <div class="card-body">
+
+            <!-- Información del estudiante -->
+            @if (estudiante != null)
+            {
+                <div class="alert alert-info">
+                    <h5><i class="fa fa-user"></i> Estudiante:</h5>
+                    <p class="mb-0">
+                        <strong>@estudiante.Nombre @estudiante.Apellidos</strong><br />
+                        Identificación: @estudiante.Identificacion<br />
+                        Email: @estudiante.Email
+                    </p>
+                </div>
+            }
+
+            <form id="FormularioEvaluacion">
+                <!-- ID del estudiante y de la evaluación (ocultos) -->
+                <input type="hidden" id="IdEstudiante" name="IdEstudiante" value="@idEstudiante" />
+                <input type="hidden" id="IdEvaluacion" name="IdEvaluacion" value="@Model.IdEvaluacion" />
+
+
+                <!-- Selección de Curso -->
+                <div class="form-group">
+                    <label for="IdMatricula">
+                        Curso a Evaluar <span class="text-danger">*</span>
+                    </label>
+                    <select id="IdMatricula" name="IdMatricula" class="form-control" required>
+                        <option value="">-- Seleccione un curso --</option>
+                        @foreach (var curso in cursos)
+                        {
+                            <option value="@curso.IdMatricula" @(Model.IdMatricula == curso.IdMatricula ? "selected" : "")>
+                                @curso.NombreCuatrimestre - (@curso.NombreCurso)
+                            </option>
+                        }
+                    </select>
+                    <small class="text-muted">Seleccione el curso que desea evaluar</small>
+                </div>
+
+                <div class="row">
+                    <!-- Nota -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="Nota"> Nota (0-10) <span class="text-danger">*</span></label>
+                            <input type="text" id="Nota" name="Nota" class="form-control" value="@Model.Nota" required />
+                            <small class="text-muted">Escala de 0 a 10</small>
+                        </div>
+                    </div>
+
+                    <!-- Tipo de Participación -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="TipoParticipacion">Tipo de Participación</label>
+                            <select id="TipoParticipacion" name="TipoParticipacion" class="form-control">
+                                <option value="">Seleccione...</option>
+                                <option value="Alta" @(Model.TipoParticipacion == "Alta" ? "selected" : "")>Alta</option>
+                                <option value="Media" @(Model.TipoParticipacion == "Media" ? "selected" : "")>Media</option>
+                                <option value="Baja" @(Model.TipoParticipacion == "Baja" ? "selected" : "")>Baja</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Estado calculado automáticamente -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="Estado">Estado</label>
+                            <input type="text" id="Estado" name="Estado" class="form-control" readonly value="@Model.Estado" />
+                            <small class="text-muted">Aprobado si nota ≥ 7</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Observaciones -->
+                <div class="form-group">
+                    <label for="Observaciones">Observaciones</label>
+                    <textarea id="Observaciones" name="Observaciones" class="form-control" rows="4" maxlength="500">@Model.Observaciones</textarea>
+                    <small class="text-muted">Máximo 500 caracteres</small>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-group mt-4">
+                    <button type="submit" id="btnGuardar" class="btn btn-warning">
+                        <i class="fa fa-save"></i> Actualizar Evaluación
+                    </button>
+                    <a href="@Url.Action("Details", "Estudiantes", new { id = idEstudiante })" class="btn btn-secondary">
+                        <i class="fa fa-times"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+
+            <!-- Área de mensajes -->
+            <div id="mensaje" class="mt-3"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/ValidacionesEditEvaluaciones.js?v=@DateTime.Now.Ticks"></script>
+}
